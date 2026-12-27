@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SimLab — Paket Praktikum Mata Kuliah</title>
+<meta name="description" content="SimLab: paket software praktikum per mata kuliah. SPK, ERP Agroindustri, Pemodelan Sistem. Praktik dari HP atau PC lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d1a;--panel:rgba(255,255,255,.045);--line:rgba(125,211,252,.16);--txt:#eaf2fd;--mut:#9db4d4;--acc:#38bdf8;--acc2:#818cf8;--grad:linear-gradient(92deg,#38bdf8,#818cf8 55%,#e879f9)}
+*{box-sizing:border-box;margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+body{background:var(--bg);color:var(--txt);overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 380px at 15% -5%,rgba(56,189,248,.22),transparent 60%),radial-gradient(700px 420px at 90% 0,rgba(232,121,249,.14),transparent 60%),radial-gradient(900px 600px at 50% 115%,rgba(129,140,248,.16),transparent 60%)}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:rgba(7,13,26,.72);border-bottom:1px solid var(--line);padding:14px clamp(18px,5vw,56px);display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Sora;font-weight:800;font-size:24px;letter-spacing:-.5px}.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--mut);text-decoration:none;margin-left:22px;font-weight:600;font-size:14px}nav a:hover{color:#fff}
+.hero{position:relative;text-align:center;padding:84px 20px 26px;max-width:920px;margin:auto}
+.badge{display:inline-block;padding:7px 16px;border:1px solid var(--line);border-radius:999px;color:#bae6fd;font-size:12.5px;font-weight:700;background:var(--panel)}
+.hero h1{font-family:Sora;font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-1.5px;margin:22px 0 16px}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(15px,2.4vw,18px);line-height:1.7;max-width:680px;margin:auto}
+.cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--grad);color:#fff;font-weight:800;padding:14px 28px;border-radius:14px;border:0;cursor:pointer;font-size:15px;box-shadow:0 10px 30px rgba(56,189,248,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:var(--panel);border:1px solid var(--line);box-shadow:none;color:var(--txt)}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 26px;min-width:140px}
+.stat b{font-family:Sora;font-size:28px;display:block}.stat small{color:var(--mut)}
+section{max-width:1120px;margin:auto;padding:56px clamp(18px,5vw,40px) 8px}
+h2{font-family:Sora;font-size:clamp(26px,4.5vw,38px);letter-spacing:-.8px}
+.sub{color:var(--mut);margin:10px 0 26px;line-height:1.65}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.controls input{flex:1;min-width:230px;padding:13px 18px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:15px;outline:none}
+.chip{padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:#c7d7ee;cursor:pointer;font-weight:700}
+.chip.active{background:var(--grad);color:#fff;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;cursor:pointer;transition:.25s;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(320px 160px at var(--x,50%) var(--y,0%),rgba(56,189,248,.16),transparent 65%);opacity:0;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(125,211,252,.45)}.card:hover:before{opacity:1}
+.icon{font-size:38px}.tag{display:inline-block;background:rgba(56,189,248,.14);color:#7dd3fc;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 11px;border-radius:999px;margin:14px 0 10px;text-transform:uppercase}
+.card h3{font-family:Sora;font-size:20px;margin-bottom:8px}.card p{color:var(--mut);font-size:14.5px;line-height:1.65}
+.card .go{margin-top:16px;font-weight:800;color:var(--acc);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step b{font-family:Sora;font-size:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{margin:10px 0 6px}.step p{color:var(--mut);font-size:14px;line-height:1.65}
+footer{text-align:center;color:#5f7699;padding:44px 20px;font-size:13.5px}
+dialog{background:#0d1730;color:var(--txt);border:1px solid #2b4066;border-radius:20px;max-width:540px;width:92%;padding:30px}
+dialog::backdrop{background:rgba(2,6,16,.75);backdrop-filter:blur(4px)}dialog p{color:var(--mut);line-height:1.7;margin:12px 0 20px}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}.reveal.on{opacity:1;transform:none}
+</style></head><body><div class="glow"></div>
+<header><div class="logo">Sim<span>Lab</span></div><nav><a href="#paket">Produk</a><a href="#solusi">Solusi</a><a href="#fitur">Fitur</a><a href="#harga">Lisensi</a><a href="#custom">Custom Software</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav></header>
+<div class="hero reveal"><span class="badge">🧪 Software Praktikum Buatan Sendiri</span>
+<h1>Paket Praktikum<br><span class="g">Mata Kuliah</span></h1>
+<p>Mahasiswa praktik dari HP atau PC lab: buka studi kasus contoh, kerjakan kasusmu sendiri, unduh laporan siap dinilai. Dosen memantau keaktifan tiap NIM.</p>
+<div class="cta"><button class="btn" onclick="document.getElementById('paket').scrollIntoView({behavior:'smooth'})">Lihat Paket Praktikum</button>
+<button class="btn ghost" onclick="document.getElementById('cara').scrollIntoView({behavior:'smooth'})">Cara Praktik</button></div>
+<div class="stats"><div class="stat"><b data-count="5">0</b><small>Aplikasi Praktikum</small></div>
+<div class="stat"><b data-count="3">0</b><small>Paket Mata Kuliah</small></div>
+<div class="stat"><b>HP + PC</b><small>Entry dari Mana Saja</small></div>
+<div class="stat"><b>PDF</b><small>Laporan Siap Dinilai</small></div></div></div>
+<section id="paket" class="reveal"><h2>Pilih Paket Mata Kuliahmu</h2>
+<p class="sub">Setiap paket berisi aplikasi-aplikasi untuk satu mata kuliah. Klik kartu untuk detailnya.</p>
+<div class="controls"><input id="q" placeholder="🔍 Cari aplikasi, misalnya QFD, kelayakan, ERP...">
+<button class="chip active" data-f="semua">Semua Paket</button><button class="chip" data-f="SPK">SPK</button>
+<button class="chip" data-f="ERP Agroindustri">ERP Agroindustri</button><button class="chip" data-f="Pemodelan Sistem">Pemodelan Sistem</button></div>
+<div class="grid" id="grid"></div></section>
+<section id="cara" class="reveal"><h2>Cara Praktik</h2><p class="sub">Tiga langkah, tanpa install, tanpa ribet.</p>
+<div class="steps">
+<div class="step"><b>01</b><h3>Masuk dengan NIM</h3><p>Isi nama dan NIM, atau kode kelompok. Datamu tersimpan aman di database pusat, tidak hilang saat browser ditutup.</p></div>
+<div class="step"><b>02</b><h3>Pelajari, Lalu Kerjakan</h3><p>Mulai dari studi kasus contoh sampai paham, lalu buka kasus kosong dan kerjakan tugas kelompokmu sendiri.</p></div>
+<div class="step"><b>03</b><h3>Unduh Laporan</h3><p>Semua entrian dan analisis tampil di laporan PDF/CSV yang siap dikumpulkan dan dinilai dosen.</p></div>
+</div></section>
+<section id="tentang" class="reveal"><h2>Kenapa SimLab?</h2>
+<p class="sub">Software lab lama mahal, demo-nya terbatas, dan sering nge-bug. SimLab dibuat ulang dari nol: analisis setara, tampilan orisinal, jalan di HP mahasiswa, dan datanya terpusat. Industri sudah mencatat serba online, lulusan jangan sampai gaptek.</p></section>
+<section id="solusi" class="reveal"><h2>Solusi untuk Setiap Peran di Lab</h2>
+<p class="sub">Satu platform, manfaat berbeda untuk tiap pengguna.</p>
+<div class="steps">
+<div class="step"><b>🎓</b><h3>Mahasiswa</h3><p>Praktik dari HP kapan saja, tidak berebut jam lab. Studi kasus contoh membimbing sampai paham, lalu kerjakan kasusmu sendiri.</p></div>
+<div class="step"><b>👩‍🏫</b><h3>Dosen</h3><p>Lihat keaktifan tiap NIM dan kelompok, terima laporan PDF/CSV yang rapi dan siap dinilai. Materi bisa disesuaikan RPS.</p></div>
+<div class="step"><b>🛠️</b><h3>Teknisi & Kepala Lab</h3><p>Tanpa server kampus, tanpa install di tiap PC. Data terpusat di akun Google institusi, mudah dirawat dan diperbarui.</p></div>
+<div class="step"><b>🏛️</b><h3>Institusi</h3><p>Lisensi per institusi per tahun, paket per mata kuliah. Data milik institusi, tetap bisa diekspor kapan pun.</p></div>
+</div></section>
+<section id="fitur" class="reveal"><h2>Fitur Utama</h2>
+<p class="sub">Dibangun dari kebutuhan nyata praktikum, bukan sekadar tampilan.</p>
+<div class="steps">
+<div class="step"><b>📱</b><h3>Entry dari HP</h3><p>Jam lab terbatas bukan lagi hambatan. Mahasiswa mengisi dari HP, data langsung tersimpan di pusat.</p></div>
+<div class="step"><b>🪪</b><h3>Identitas NIM & Kelompok</h3><p>Setiap entrian tercatat siapa yang menginput. Dosen tahu siapa yang benar-benar bekerja.</p></div>
+<div class="step"><b>📚</b><h3>Contoh + Kasus Sendiri</h3><p>Studi kasus contoh tetap ada agar paham, tombol kasus baru membuka lembar kosong untuk tugas.</p></div>
+<div class="step"><b>🧮</b><h3>Analisis Lengkap</h3><p>Analisis setara software asalnya, tidak dikurangi. Pengaturan yang dulu terkunci kini bisa diubah.</p></div>
+<div class="step"><b>📄</b><h3>Laporan PDF & CSV</h3><p>Semua entrian dan hasil analisis tampil di laporan siap kumpul dan siap dinilai.</p></div>
+<div class="step"><b>☁️</b><h3>Tanpa Server</h3><p>Berjalan di layanan gratis Google. Institusi memegang akun dan datanya sendiri.</p></div>
+</div></section>
+<section id="harga" class="reveal"><h2>Lisensi yang Masuk Akal</h2>
+<p class="sub">Pilih satu aplikasi, paket mata kuliah, atau semua paket. Harga penawaran disesuaikan jumlah paket dan kebutuhan pendampingan.</p>
+<div class="steps">
+<div class="step"><b>📦</b><h3>Paket per Mata Kuliah</h3><p>Ambil yang dibutuhkan saja: satu aplikasi, misalnya RumahKualitas QFD, atau satu paket mata kuliah, misalnya Paket SPK atau ERP Agroindustri.</p></div>
+<div class="step"><b>🎁</b><h3>Semua Paket</h3><p>Seluruh paket mata kuliah dalam satu lisensi institusi, lebih hemat untuk lab bersama.</p></div>
+<div class="step"><b>🤝</b><h3>Pendampingan</h3><p>Termasuk bantuan pemasangan, pelatihan singkat, dan pembaruan selama masa lisensi.</p></div>
+</div>
+<div class="cta" style="justify-content:flex-start"><button class="btn" onclick="document.getElementById('kontak').scrollIntoView({behavior:'smooth'})">Minta Penawaran</button></div></section>
+<section id="custom" class="reveal"><h2>Custom Software Praktikum</h2>
+<p class="sub">Software lab Anda mahal, demo-nya terbatas, atau sering nge-bug? Kami buatkan penggantinya sesuai mata kuliah dan alur praktikum Anda, dengan analisis setara dan tampilan orisinal.</p>
+<div class="steps">
+<div class="step"><b>01</b><h3>Konsultasi Kebutuhan</h3><p>Ceritakan mata kuliah, software yang dipakai sekarang, dan kendalanya. Gratis, tanpa komitmen.</p></div>
+<div class="step"><b>02</b><h3>Prototipe & Uji Coba</h3><p>Kami buat prototipe dengan studi kasus contoh. Dosen dan teknisi mencoba, memberi masukan.</p></div>
+<div class="step"><b>03</b><h3>Penyesuaian Materi</h3><p>Kolom, rumus, skala, dan laporan disesuaikan dengan modul dan kebiasaan kelas Anda.</p></div>
+<div class="step"><b>04</b><h3>Pemasangan & Pendampingan</h3><p>Dipasang di akun institusi Anda, didampingi sampai dosen dan mahasiswa nyaman memakai.</p></div>
+</div></section>
+<section id="faq" class="reveal"><h2>Pertanyaan Umum</h2><p class="sub">Yang paling sering ditanyakan sebelum memakai SimLab.</p>
+<div class="steps">
+<div class="step"><h3>Apakah perlu server kampus?</h3><p>Tidak. SimLab berjalan di layanan gratis Google, data tersimpan di akun institusi Anda.</p></div>
+<div class="step"><h3>Data mahasiswa milik siapa?</h3><p>Milik institusi. Akun dan database dipegang institusi, data bisa diekspor kapan pun.</p></div>
+<div class="step"><h3>Kalau lisensi habis bagaimana?</h3><p>Data lama tetap bisa dibuka dan diekspor. Lisensi memperpanjang pendampingan dan pembaruan.</p></div>
+<div class="step"><h3>Bisa disesuaikan mata kuliah kami?</h3><p>Bisa. Itulah layanan Custom Software: analisis, kolom, dan laporan mengikuti kebutuhan kelas Anda.</p></div>
+</div></section>
+<section id="kontak" class="reveal"><h2>Minta Demo & Konsultasi</h2>
+<p class="sub">Ceritakan kebutuhan lab Anda. Kami balas dengan contoh paket yang relevan dan langkah uji cobanya.</p>
+<div class="cta" style="justify-content:flex-start"><button class="btn" onclick="alert('Tombol WhatsApp konsultasi dipasang di sini saat website diterbitkan.')">💬 Konsultasi via WhatsApp</button>
+<button class="btn ghost" onclick="document.getElementById('paket').scrollIntoView({behavior:'smooth'})">Lihat Produk Dulu</button></div></section>
+<footer>SimLab © 2026 · simlab.web.id · Dibuat di Jember, untuk lab yang mau maju.</footer>
+<dialog id="dlg"><h2 id="dTitle" style="font-size:24px"></h2><p id="dBody"></p><button class="btn" onclick="dlg.close()">Tutup</button></dialog>
+<script>
+const apps=[
+{icon:"📊",paket:"SPK",nama:"KelayakanUsaha SPK",desc:"Studi kelayakan ekonomi & finansial 5 sektor: NPV, IRR, BCR, Payback, BEP, neraca, dan rugi-laba.",detail:"Kuesioner pemasaran, produksi, keuangan, dan lingkungan yang bisa diedit. Umur proyek bebas, tidak terkunci 10 tahun. Analisis lengkap, executive summary otomatis."},
+{icon:"🏠",paket:"SPK",nama:"RumahKualitas QFD",desc:"House of Quality: WHAT, HOW, matriks hubungan, atap korelasi, kompetitor, dan prioritas teknis.",detail:"Atap korelasi yang selama ini hilang di software lama, di sini tampil di layar, PDF, dan CSV. Skala hubungan bebas diedit: 9-3-1, 5-3-1, atau skala dosenmu."},
+{icon:"🗺️",paket:"SPK",nama:"PetaKeputusan SPK",desc:"Pemetaan kognitif: konsep, panah sebab-akibat, analisis sentral, domain, fokus, loop, klaster.",detail:"Gambar peta keputusanmu, aplikasi menghitung konsep paling berpengaruh. Tanpa batas 30 konsep seperti versi demo."},
+{icon:"🏭",paket:"ERP Agroindustri",nama:"ERP Agroindustri",desc:"Bahan baku & supplier, batch produksi, HPP, produk, penjualan, kasir, dan laporan usaha agroindustri.",detail:"Studi kasus keripik singkong siap dipelajari. Tombol NEW AGROINDUSTRI membuka kasus kosong untuk usaha kelompokmu, data tersimpan per NIM."},
+{icon:"🔄",paket:"Pemodelan Sistem",nama:"SimSistem Dinamik",desc:"Simulasi stok, aliran, dan umpan balik: grafik, tabel, statistik, skenario, dan sensitivitas.",detail:"Bangun modelmu, jalankan simulasi, bandingkan skenario, dan baca perilaku sistemnya: tumbuh, seimbang, atau berosilasi."}];
+let filter="semua";
+function render(){const q=document.getElementById('q').value.toLowerCase();
+grid.innerHTML=apps.filter(a=>(filter==="semua"||a.paket===filter)&&(a.nama+a.paket+a.desc).toLowerCase().includes(q))
+.map(a=>`<article class="card" onmousemove="this.style.setProperty('--x',event.offsetX+'px');this.style.setProperty('--y',event.offsetY+'px')" onclick="show('${a.nama}')">
+<div class="icon">${a.icon}</div><span class="tag">Paket ${a.paket}</span><h3>${a.nama}</h3><p>${a.desc}</p><div class="go">Lihat Detail →</div></article>`).join('')
+||'<p style="color:var(--mut)">Tidak ditemukan. Coba kata lain.</p>';}
+function show(n){const a=apps.find(x=>x.nama===n);dTitle.textContent=a.icon+" "+a.nama;dBody.textContent=a.detail;dlg.showModal();}
+document.getElementById('q').oninput=render;
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');filter=c.dataset.f;render();});
+render();
+document.querySelectorAll('[data-count]').forEach(el=>{let n=0,t=+el.dataset.count;let i=setInterval(()=>{el.textContent=++n;if(n>=t)clearInterval(i)},140);});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
